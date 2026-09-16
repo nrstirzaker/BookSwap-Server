@@ -1,29 +1,34 @@
 {
-  "name": "bookswap-server",
-  "version": "1.0.0",
-  "description": "Watch this space",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node server.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nrstirzaker/BookSwap-Server.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/nrstirzaker/BookSwap-Server/issues"
-  },
-  "homepage": "https://github.com/nrstirzaker/BookSwap-Server#readme",
-  "dependencies": {
-    "express": "^5.2.1",
-    "pg-promise": "^12.7.0"
-  },
-  "devDependencies": {
-    "eslint": "^10.6.0"
-  }
+	"name": "bookswap-server",
+	"version": "1.0.0",
+	"description": "Watch this space",
+	"main": "server.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "nodemon server.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nrstirzaker/BookSwap-Server.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/nrstirzaker/BookSwap-Server/issues"
+	},
+	"homepage": "https://github.com/nrstirzaker/BookSwap-Server#readme",
+	"dependencies": {
+		"@neondatabase/neon-js": "0.7.0-beta",
+		"@neondatabase/serverless": "^1.1.0",
+		"dotenv": "^17.4.2",
+		"express": "^5.2.1",
+		"morgan": "^1.12.1",
+		"nodemon": "^3.1.14",
+		"pg-promise": "^12.7.0"
+	},
+	"devDependencies": {
+		"eslint": "^10.6.0"
+	}
 }

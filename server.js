@@ -1,13 +1,26 @@
+import "dotenv/config";
+import { neon } from "@neondatabase/serverless";
+
 import express from "express";
-import * as pgp from "pg-promise";
+// import * as pgp from "pg-promise";
 
 const app = express();
-const port = 3000;
+const { PORT } = process.env || 5000;
 
-app.get("/", (req, res) => {
-  res.send("hello world");
+const sql = neon(process.env.DATABASE_URL);
+app.get("/", async (req, res) => {
+	try {
+		const data = await sql`SELECT * FROM "Bookswap"`;
+		res.json(data);
+	} catch (error) {
+		console.error("Database query failed:", error);
+		res.status(500).json({ error: "Failed to connect to the database." });
+	}
 });
 
-app.listen(port, () => {
-    console.log(`Listening to port ${port}...`)
+
+
+
+app.listen(PORT, () => {
+	console.log(`Listening to port http://localhost:${PORT}`);
 });
