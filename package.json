@@ -2,10 +2,13 @@
 	"name": "bookswap-server",
 	"version": "1.0.0",
 	"description": "Watch this space",
-	"main": "server.js",
+	"main": "dist/server.js",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
-		"dev": "nodemon server.js"
+		"dev": "tsx watch src/server.ts",
+		"build": "tsc",
+		"start": "node dist/server.js",
+		"typecheck": "tsc --noEmit"
 	},
 	"repository": {
 		"type": "git",
@@ -20,15 +23,19 @@
 	},
 	"homepage": "https://github.com/nrstirzaker/BookSwap-Server#readme",
 	"dependencies": {
-		"@neondatabase/neon-js": "0.7.0-beta",
 		"@neondatabase/serverless": "^1.1.0",
 		"dotenv": "^17.4.2",
+		"drizzle-orm": "^0.45.2",
 		"express": "^5.2.1",
 		"morgan": "^1.12.1",
-		"nodemon": "^3.1.14",
 		"pg-promise": "^12.7.0"
 	},
 	"devDependencies": {
-		"eslint": "^10.6.0"
+		"@types/express": "^5.0.6",
+		"@types/node": "^26.6.2",
+		"drizzle-kit": "^0.31.10",
+		"eslint": "^10.6.0",
+		"tsx": "^4.23.13",
+		"typescript": "^7.0.2"
 	}
 }
