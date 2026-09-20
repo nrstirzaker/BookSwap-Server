@@ -1,0 +1,43 @@
+import type { Request, Response } from "express";
+import { eq } from "drizzle-orm";
+
+import { db } from "../config/db.js";
+import { bookswap } from "../config/schema/bookswap.schema.js";
+
+export async function getAllBookswaps(_req: Request, res: Response) {
+	const data = await db.select().from(bookswap);
+	res.status(200).json(data);
+}
+
+export async function getBookswap(req: Request, res: Response) {
+	const id = req.params.id as string;
+
+	const [found] = await db.select().from(bookswap).where(eq(bookswap.id, id));
+	if (!found) {
+		res.status(404).json({ error: "Bookswap not found." });
+		return;
+	}
+	res.status(200).json(found);
+}
+
+export async function updateBookswap(req: Request, res: Response) {
+	const id = req.params.id as string;
+
+	const [updated] = await db.update(bookswap).set(req.body).where(eq(bookswap.id, id)).returning();
+	if (!updated) {
+		res.status(404).json({ error: "Bookswap not found." });
+		return;
+	}
+	res.status(200).json(updated);
+}
+
+export async function deleteBookswap(req: Request, res: Response) {
+	const id = req.params.id as string;
+
+	const [deleted] = await db.delete(bookswap).where(eq(bookswap.id, id)).returning();
+	if (!deleted) {
+		res.status(404).json({ error: "Bookswap not found." });
+		return;
+	}
+	res.status(204).send();
+}

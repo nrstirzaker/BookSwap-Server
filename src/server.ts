@@ -1,23 +1,19 @@
 import "dotenv/config";
 
-import express from "express";
+import app from "./app.js";
 
-import { db } from "./db.js";
-import { bookswap } from "./schema.js";
-
-const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
-app.get("/", async (_req, res) => {
-	try {
-		const data = await db.select().from(bookswap);
-		res.json(data);
-	} catch (error) {
-		console.error("Database query failed:", error);
-		res.status(500).json({ error: "Failed to connect to the database." });
-	}
+process.on("uncaughtException", (err) => {
+	console.error("UNCAUGHT EXCEPTION! Shutting down...", err);
+	process.exit(1);
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
 	console.log(`Listening to port http://localhost:${PORT}`);
+});
+
+process.on("unhandledRejection", (reason) => {
+	console.error("UNHANDLED REJECTION! Shutting down...", reason);
+	server.close(() => process.exit(1));
 });
