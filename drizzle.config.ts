@@ -6,7 +6,7 @@ if (!process.env.DATABASE_URL_UNPOOLED) {
 }
 
 export default defineConfig({
-	schema: "./src/config/schema/*.schema.ts", // Your schema file path
+	schema: "./src/db/schema/*.schema.ts", // Your schema file path
 	out: "./drizzle", // Your migrations folder
 	dialect: "postgresql",
 	dbCredentials: {

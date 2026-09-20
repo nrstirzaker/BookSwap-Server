@@ -1,10 +1,11 @@
 import type { Request, Response } from "express";
 import { eq } from "drizzle-orm";
 
-import { db } from "../config/db.js";
-import { bookswap } from "../config/schema/bookswap.schema.js";
+import { db } from "../db/db.js";
+import { bookswap } from "../db/schema/index.js";
 
 export async function getAllBookswaps(_req: Request, res: Response) {
+	console.log("Fetching all bookswaps...");
 	const data = await db.select().from(bookswap);
 	res.status(200).json(data);
 }

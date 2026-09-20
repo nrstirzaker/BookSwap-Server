@@ -1,5 +1,5 @@
-import { db } from "../config/db.js";
-import { bookswap } from "../config/schema/bookswap.schema.js";
+import { db } from "./db.js";
+import { bookswap } from "./schema/index.js";
 
 const seedData: (typeof bookswap.$inferInsert)[] = [
 	{

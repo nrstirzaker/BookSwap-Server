@@ -6,6 +6,6 @@ const app = express();
 
 app.use(express.json());
 
-app.use("/api/bookswaps", bookswapRoutes);
+app.use("/api/v1/bookswaps", bookswapRoutes);
 
 export default app;
