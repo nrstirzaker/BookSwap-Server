@@ -9,5 +9,3 @@ app.use(express.json());
 app.use("/api/v1/bookswaps", bookswapRoutes);
 
 export default app;
-
-//  hello test
