@@ -6,8 +6,11 @@ import {
 	getBookswap,
 	updateBookswap,
 } from "../controllers/bookswap.controller.js";
+import { validateId } from "../middleware/validateId.middleware.js";
 
 const router = Router();
+
+router.param("id", validateId);
 
 router.get("/", getAllBookswaps);
 router.get("/:id", getBookswap);
