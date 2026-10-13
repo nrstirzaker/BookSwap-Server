@@ -63,6 +63,16 @@ const bookswapFields = z.strictObject(bookswapShape, {
 	},
 });
 
+// POST: core fields required; lists and directionNotes are optional (DB defaults to [] / null)
+export const createBookswapSchema = bookswapFields.partial({
+	bookTypes: true,
+	directionNotes: true,
+	accessibility: true,
+	openingHours: true,
+});
+
+export type CreateBookswapInput = z.infer<typeof createBookswapSchema>;
+
 // PATCH: any subset of fields, at least one required
 export const updateBookswapSchema = bookswapFields.partial().refine((data) => Object.keys(data).length > 0, {
 	error: "Provide at least one field to update.",
