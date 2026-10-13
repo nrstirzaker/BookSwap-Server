@@ -1,5 +1,4 @@
-// Expected ("operational") errors: bad input, missing resources, etc.
-// Uses `statusCode` (a number) because Express's default error handler reads err.status / err.statusCode.
+// `statusCode`, not `status`: Express's default handler expects a numeric err.status
 export class AppError extends Error {
 	constructor(
 		message: string,

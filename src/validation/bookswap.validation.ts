@@ -6,7 +6,6 @@ function describeType(value: unknown): string {
 	return typeof value;
 }
 
-// Schema-level error map: "<field> must be <expected>, but received <type>." (other issue codes fall back to defaults)
 function typeError(field: string, expected: string) {
 	return (iss: z.core.$ZodRawIssue) => {
 		if (iss.code !== "invalid_type") return undefined;
@@ -32,6 +31,23 @@ function textList(field: string) {
 
 export const bookswapIdSchema = z.uuid("Invalid bookswap id.");
 
+export const MAX_PAGE_SIZE = 100;
+
+// The schema-level message also covers the int/min/max checks
+export const listBookswapsQuerySchema = z.object({
+	limit: z.coerce
+		.number({ error: `limit must be a whole number between 1 and ${MAX_PAGE_SIZE}.` })
+		.int()
+		.min(1)
+		.max(MAX_PAGE_SIZE)
+		.default(20),
+	offset: z.coerce
+		.number({ error: "offset must be a whole number of 0 or more." })
+		.int()
+		.min(0)
+		.default(0),
+});
+
 const bookswapShape = {
 	imageURL: text("imageURL"),
 	nameOfEstablishment: text("nameOfEstablishment"),
@@ -52,7 +68,6 @@ const bookswapShape = {
 
 const allowedFields = Object.keys(bookswapShape).join(", ");
 
-// strictObject: unknown keys (including `id`) are rejected
 const bookswapFields = z.strictObject(bookswapShape, {
 	error: (iss) => {
 		if (iss.code === "invalid_type") return "Request body must be a JSON object.";
@@ -63,7 +78,7 @@ const bookswapFields = z.strictObject(bookswapShape, {
 	},
 });
 
-// POST: core fields required; lists and directionNotes are optional (DB defaults to [] / null)
+// These have DB defaults ([] / null)
 export const createBookswapSchema = bookswapFields.partial({
 	bookTypes: true,
 	directionNotes: true,
@@ -73,10 +88,9 @@ export const createBookswapSchema = bookswapFields.partial({
 
 export type CreateBookswapInput = z.infer<typeof createBookswapSchema>;
 
-// PATCH: any subset of fields, at least one required
 export const updateBookswapSchema = bookswapFields.partial().refine((data) => Object.keys(data).length > 0, {
 	error: "Provide at least one field to update.",
-	// Skip when the body already failed (e.g. only unknown keys), so the client sees the real problem
+	// Only when nothing else failed, e.g. a body of only unknown keys
 	when: (payload) => payload.issues.length === 0,
 });
 

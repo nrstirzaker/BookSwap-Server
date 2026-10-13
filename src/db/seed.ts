@@ -38,13 +38,12 @@ const seedData: (typeof bookswap.$inferInsert)[] = [
 ];
 
 async function seed() {
-	// Seeding wipes the table, so never allow it against production
 	if (process.env.NODE_ENV === "production") {
 		throw new Error("Refusing to seed: NODE_ENV is 'production'. Seeding deletes all bookswaps.");
 	}
 
 	console.log("Seeding Bookswap table...");
-	// batch runs as one transaction: if the insert fails, the delete is rolled back
+	// One transaction: a failed insert rolls back the delete
 	const [, inserted] = await db.batch([
 		db.delete(bookswap),
 		db.insert(bookswap).values(seedData).returning({ id: bookswap.id }),
