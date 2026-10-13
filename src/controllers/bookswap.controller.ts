@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 
 import { db } from "../db/db.js";
 import { bookswap } from "../db/schema/index.js";
+import { AppError } from "../utils/appError.js";
 import type { UpdateBookswapInput } from "../validation/bookswap.validation.js";
 
 export async function getAllBookswaps(_req: Request, res: Response) {
@@ -16,8 +17,7 @@ export async function getBookswap(req: Request, res: Response) {
 
 	const [found] = await db.select().from(bookswap).where(eq(bookswap.id, id));
 	if (!found) {
-		res.status(404).json({ error: "Bookswap not found." });
-		return;
+		throw new AppError("Bookswap not found.", 404);
 	}
 	res.status(200).json(found);
 }
@@ -28,8 +28,7 @@ export async function updateBookswap(req: Request, res: Response) {
 
 	const [updated] = await db.update(bookswap).set(changes).where(eq(bookswap.id, id)).returning();
 	if (!updated) {
-		res.status(404).json({ error: "Bookswap not found." });
-		return;
+		throw new AppError("Bookswap not found.", 404);
 	}
 	res.status(200).json(updated);
 }
@@ -39,8 +38,7 @@ export async function deleteBookswap(req: Request, res: Response) {
 
 	const [deleted] = await db.delete(bookswap).where(eq(bookswap.id, id)).returning();
 	if (!deleted) {
-		res.status(404).json({ error: "Bookswap not found." });
-		return;
+		throw new AppError("Bookswap not found.", 404);
 	}
 	res.status(204).send();
 }

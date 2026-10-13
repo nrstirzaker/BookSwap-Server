@@ -8,6 +8,7 @@
 		"dev": "tsx watch src/server.ts",
 		"build": "tsc",
 		"start": "node dist/server.js",
+		"prod": "pnpm run build && cross-env NODE_ENV=production node dist/server.js",
 		"typecheck": "tsc --noEmit",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
@@ -38,6 +39,7 @@
 	"devDependencies": {
 		"@types/express": "^5.0.6",
 		"@types/node": "^26.6.2",
+		"cross-env": "^10.1.0",
 		"drizzle-kit": "^0.31.10",
 		"eslint": "^10.6.0",
 		"tsx": "^4.23.13",
