@@ -6,13 +6,18 @@ export function notFound(req: Request, _res: Response, next: NextFunction) {
 	next(new AppError(`Route ${req.method} ${req.originalUrl} not found.`, 404));
 }
 
+const bodyParserMessages: Record<string, string> = {
+	"entity.parse.failed": "Invalid JSON body.",
+	"entity.too.large": "Request body is too large.",
+};
+
 function resolveError(err: unknown): { statusCode: number; message: string; details?: unknown } {
 	if (err instanceof AppError) return err;
 
 	// express.json() errors (bad JSON, body too large) carry a 4xx `status`
 	if (err instanceof Error && "status" in err && typeof err.status === "number" && err.status >= 400 && err.status < 500) {
-		const isJsonParseError = "type" in err && err.type === "entity.parse.failed";
-		return { statusCode: err.status, message: isJsonParseError ? "Invalid JSON body." : err.message };
+		const friendly = "type" in err ? bodyParserMessages[String(err.type)] : undefined;
+		return { statusCode: err.status, message: friendly ?? err.message };
 	}
 
 	return { statusCode: 500, message: err instanceof Error ? err.message : String(err) };
