@@ -4,6 +4,7 @@ export class HttpError extends Error {
 	constructor(
 		public status: number,
 		message: string,
+		public details?: unknown,
 	) {
 		super(message);
 		this.name = "HttpError";
@@ -14,9 +15,15 @@ export function notFound(req: Request, res: Response) {
 	res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found.` });
 }
 
-export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction) {
+export function errorHandler(err: unknown, _req: Request, res: Response, next: NextFunction) {
+	// Response already started: let Express's default handler close the connection
+	if (res.headersSent) {
+		next(err);
+		return;
+	}
+
 	if (err instanceof HttpError) {
-		res.status(err.status).json({ error: err.message });
+		res.status(err.status).json({ error: err.message, ...(err.details ? { details: err.details } : {}) });
 		return;
 	}
 

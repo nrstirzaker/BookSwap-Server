@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 
 import { db } from "../db/db.js";
 import { bookswap } from "../db/schema/index.js";
+import type { UpdateBookswapInput } from "../validation/bookswap.validation.js";
 
 export async function getAllBookswaps(_req: Request, res: Response) {
 	console.log("Fetching all bookswaps...");
@@ -23,8 +24,9 @@ export async function getBookswap(req: Request, res: Response) {
 
 export async function updateBookswap(req: Request, res: Response) {
 	const id = req.params.id as string;
+	const changes: UpdateBookswapInput = req.body; // validated by validateBody(updateBookswapSchema)
 
-	const [updated] = await db.update(bookswap).set(req.body).where(eq(bookswap.id, id)).returning();
+	const [updated] = await db.update(bookswap).set(changes).where(eq(bookswap.id, id)).returning();
 	if (!updated) {
 		res.status(404).json({ error: "Bookswap not found." });
 		return;

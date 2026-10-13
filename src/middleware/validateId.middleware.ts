@@ -6,7 +6,8 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 export function validateId(_req: Request, _res: Response, next: NextFunction, id: string) {
 	if (!UUID_REGEX.test(id)) {
-		throw new HttpError(400, "Invalid bookswap id.");
+		next(new HttpError(400, "Invalid bookswap id."));
+		return;
 	}
 	next();
 }
