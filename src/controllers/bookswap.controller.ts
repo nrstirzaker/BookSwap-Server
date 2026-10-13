@@ -12,7 +12,6 @@ import {
 } from "../validation/bookswap.validation.js";
 
 export async function getAllBookswaps(req: Request, res: Response) {
-	console.log("Fetching all bookswaps...");
 	// req.query is read-only in Express 5
 	const { limit, offset } = parseInput(listBookswapsQuerySchema, req.query);
 
