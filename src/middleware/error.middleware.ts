@@ -32,8 +32,9 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
 	const isProduction = req.app.get("env") === "production";
 	const { statusCode, message, details } = resolveError(err);
 
-	// pino-http logs res.err (with stack) on the request's log line
+	// Picked up by pino-http: 5xx logs res.err with its stack, 4xx appends the message
 	if (statusCode >= 500) res.err = err instanceof Error ? err : new Error(String(err));
+	else res.locals.errorMessage = message;
 
 	res.status(statusCode).json({
 		status: statusCode < 500 ? "fail" : "error",

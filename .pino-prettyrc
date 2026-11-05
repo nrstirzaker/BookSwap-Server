@@ -1,0 +1,4 @@
+{
+	"translateTime": "SYS:HH:MM:ss",
+	"ignore": "pid,hostname,reqId,req,res,responseTime"
+}

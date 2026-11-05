@@ -11,6 +11,11 @@ process.on("uncaughtException", (err) => {
 	process.exit(1);
 });
 
+process.on("unhandledRejection", (reason) => {
+	logger.fatal({ err: reason }, "Unhandled rejection, shutting down");
+	shutdown("Unhandled rejection", 1);
+});
+
 // Express 5 passes listen errors (e.g. EADDRINUSE) to this callback
 const server = app.listen(PORT, (error) => {
 	if (error) throw error;
@@ -39,8 +44,3 @@ function shutdown(reason: string, exitCode: number) {
 
 process.on("SIGTERM", () => shutdown("SIGTERM received", 0));
 process.on("SIGINT", () => shutdown("SIGINT received", 0));
-
-process.on("unhandledRejection", (reason) => {
-	logger.fatal({ err: reason }, "Unhandled rejection, shutting down");
-	shutdown("Unhandled rejection", 1);
-});
